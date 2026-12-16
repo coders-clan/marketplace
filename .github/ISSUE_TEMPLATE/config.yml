@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem
-    url: https://github.com/coders-clan/marketplace/security/advisories/new
-    about: Report privately. Please do not open a public issue for security problems.
+    url: https://github.com/coders-clan/marketplace/blob/main/SECURITY.md
+    about: How to report a security problem privately. Please do not open a public issue for it.
   - name: Coders Clan community
     url: https://linktr.ee/coders_clan
     about: Questions and chat with the community

@@ -287,6 +287,8 @@ const renderCats = () => {
 };
 
 document.addEventListener("click", async (e) => {
+  const jump = e.target.closest('a[href^="#"]');
+  if (jump) { const to = document.getElementById(jump.getAttribute("href").slice(1)); if (to) { e.preventDefault(); to.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } return; }
   const chip = e.target.closest("[data-cat]");
   if (chip) { cat = chip.dataset.cat; renderCats(); render(); return; }
   const btn = e.target.closest("[data-copy]");
