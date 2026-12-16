@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coders Clan Marketplace</title>
+<meta name="claude:search" content="דף נחיתה בעברית למרקטפלייס פלאגינים של Claude Code שנבנה על ידי קהילת מפתחים. מסביר את הרעיון, איך כל פלאגין עובר ביקורת של Claude ואישור ידני, ומציג קטלוג פלאגינים עם חיפוש ופקודות התקנה. A Hebrew landing page and plugin catalog for a community Claude Code plugin marketplace.">
+<meta name="description" content="פלאגינים ל-Claude Code שנבנו על ידי קהילת Coders Clan. כל פלאגין עובר ביקורת קוד של Claude ואישור ידני לפני שהוא נכנס.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef8);--soft:light-dark(#5d6470,#a3a9bd);--line:light-dark(#e3e5ea,#252839);--panel:light-dark(#f4f5f8,#151726);--blue:#1d2bd8;--blue-ink:light-dark(#1d2bd8,#8f99ff);--hero:light-dark(#1d2bd8,#121a7a);--ok:light-dark(#1a7f37,#4ac26b);--code:light-dark(#0f1117,#07080f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:900}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:var(--blue-ink)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;padding:12px max(5vw,16px);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav b{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:20px;margin-inline-end:auto}
+nav a{color:#fff;text-decoration:none;opacity:.9;padding:10px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero p.lead{font-size:19px;margin:20px 0 28px;max-width:34em;color:#e1e4ff}
+.install{background:#0b1050;border-radius:14px;padding:6px}
+.cmd{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.cmd+.cmd{border-top:1px solid #222a8a}
+.cmd code{flex:1;direction:ltr;text-align:left;color:#fff;font-size:14.5px}
+.cmd small{color:#aab1ff;font-size:13px;white-space:nowrap}
+button{font:inherit;cursor:pointer}
+.copy{min-height:44px;min-width:64px;border-radius:10px;border:1px solid #3b46c9;background:#16208f;color:#fff;font-size:14px;padding:0 12px}
+.copy:hover{background:#2532c0}
+.copy:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.counts{display:flex;gap:32px;margin-top:28px;flex-wrap:wrap}
+.counts div{font-size:15px;color:#c9ceff}
+.counts strong{display:block;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:40px;color:#fff;line-height:1}
+.pr{margin:0;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 30px 60px -20px #0006;overflow:hidden}
+.pr header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
+.pill{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ok);color:#fff}
+.pr header b{font-size:17px}
+.pr header span{color:var(--soft)}
+.file{font-size:13px;padding:8px 18px;background:var(--panel);border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.diff{background:var(--code);color:#d7dbe8;font-size:13px;direction:ltr;text-align:left;padding:10px 0}
+.diff div{padding:1px 18px;white-space:pre}
+.diff .add{background:#12351f;color:#a6f0b8}
+.note{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#c96442}
+.ava.me{background:var(--blue)}
+.note p{font-size:15px}
+.note small{color:var(--soft);font-size:13px}
+.checks{padding:12px 18px;display:grid;gap:8px;font-size:14.5px}
+.checks div{display:flex;gap:8px;align-items:center}
+.checks svg{flex:none;color:var(--ok)}
+.sample{font-size:13px;color:#c9ceff;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
+.step{padding:22px 18px 22px 0;border-top:4px solid var(--line);position:relative}
+.step:nth-child(3),.step:nth-child(4){border-top-color:var(--blue)}
+.step b{display:block;font-size:18px;margin-bottom:6px}
+.step p{color:var(--soft);font-size:15px;padding-inline-end:12px}
+.step .k{display:inline-block;font-size:13px;font-weight:700;color:var(--blue-ink);margin-bottom:8px}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.idea p{font-size:17px;margin-top:16px;max-width:36em}
+.keys{display:grid;gap:14px}
+.key{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel)}
+.key b{font-size:18px}
+.key p{font-size:15px;margin-top:6px;color:var(--soft)}
+.catalog{background:var(--panel)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
+#q{flex:1 1 260px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Heebo,sans-serif;padding:0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.meta{font-size:13.5px;color:var(--soft)}
+.desc{direction:auto;text-align:start}
+.parts{display:flex;gap:6px;flex-wrap:wrap}
+.parts span{font-size:13px;border-radius:8px;padding:2px 10px;background:var(--panel);border:1px solid var(--line)}
+.parts span.warn{border-color:#d9a400;color:light-dark(#7a5a00,#ffd84d)}
+.skills{margin:0;padding:0;list-style:none;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.skills li{font-size:14.5px}
+.skills code{font-size:13.5px;color:var(--blue-ink)}
+.skills span{color:var(--soft);direction:auto}
+.card .cmd{background:var(--code);border-radius:10px;margin-top:auto}
+.card .copy{background:#1c1f30;border-color:#353a55}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.join p{font-size:17px;margin-top:14px;max-width:34em}
+.join ol{margin:20px 0 0;padding-inline-start:22px;display:grid;gap:8px;font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;margin-top:24px}
+.cta.ghost{background:transparent;color:var(--blue-ink);border:1px solid var(--blue-ink);margin-inline-start:10px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.hero .wrap,.idea,.join .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step{padding:16px 0}nav{position:static}}
+@media(max-width:600px){nav a.hide{display:none}.cmd small{display:none}.cta.ghost{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="ניווט">
+  <b>Coders Clan Marketplace</b>
+  <a href="#plugins">הפלאגינים</a>
+  <a class="hide" href="#how">איך זה עובד</a>
+  <a href="#join">להוסיף פלאגין</a>
+  <a href="https://github.com/coders-clan/marketplace">GitHub</a>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>פלאגינים ל-Claude Code, מהקהילה לקהילה</h1>
+      <p class="lead">כל פלאגין כאן נכתב על ידי מפתח או מפתחת מקהילת Coders Clan, עבר ביקורת קוד של Claude ואושר ידנית לפני שנכנס. מתקינים פעם אחת ומקבלים את כל מה שהקהילה בנתה.</p>
+      <div class="install" aria-label="התקנה">
+        <div class="cmd"><small>1. מוסיפים את המרקטפלייס</small><code>/plugin marketplace add coders-clan/marketplace</code><button class="copy" type="button" data-copy="/plugin marketplace add coders-clan/marketplace">העתקה</button></div>
+        <div class="cmd"><small>2. מתקינים פלאגין</small><code>/plugin install plugin-starter@coders-clan</code><button class="copy" type="button" data-copy="/plugin install plugin-starter@coders-clan">העתקה</button></div>
+      </div>
+      <div class="counts">
+        <div><strong id="nPlugins">-</strong>פלאגינים</div>
+        <div><strong id="nSkills">-</strong>סקילים</div>
+        <div><strong id="nAuthors">-</strong>יוצרים</div>
+      </div>
+    </div>
+    <div>
+      <figure class="pr" aria-label="PR לדוגמה שעובר ביקורת">
+        <header><span class="pill">Open</span><b>Add git-standup plugin</b><span>#12</span></header>
+        <div class="file mono">plugins/git-standup/hooks/hooks.json</div>
+        <div class="diff mono"><div>  "hooks": {</div><div class="add">+   "SessionStart": [{ "command": "./bin/standup" }]</div><div>  }</div></div>
+        <div class="note"><div class="ava">C</div><div><small>Claude, ביקורת אוטומטית</small><p>ה-hook רץ בכל תחילת סשן. כדאי לכתוב ב-README מה הוא קורא מה-repo ושהוא לא שולח כלום החוצה.</p></div></div>
+        <div class="note"><div class="ava me">M</div><div><small>הכותב/ת, עדכון</small><p>הוספתי סעיף Security ל-README.</p></div></div>
+        <div class="checks">
+          <div><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.8 3.2 6 11 2.2 7.2 1 8.4l5 5 9-9z"/></svg>בדיקות מבנה עברו</div>
+          <div><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.8 3.2 6 11 2.2 7.2 1 8.4l5 5 9-9z"/></svg>Claude אישר, סיכון נמוך</div>
+          <div><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.8 3.2 6 11 2.2 7.2 1 8.4l5 5 9-9z"/></svg>מנהל הקהילה אישר ומיזג</div>
+        </div>
+      </figure>
+      <p class="sample">PR לדוגמה, להמחשה בלבד</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="idea">
+      <div>
+        <h2>שני מפתחות לכל פלאגין</h2>
+        <p>פלאגין ל-Claude Code יכול להריץ פקודות, לקרוא קבצים ולדבר עם שרתים, ולכן חשוב לדעת מה מתקינים. במרקטפלייס הזה כל סוג של פלאגין מתקבל, אבל שום דבר לא נכנס בלי שני אישורים: ביקורת של Claude שעוברת על כל שורה, ואישור של מנהל הקהילה.</p>
+        <p>הכול פתוח ב-GitHub. כל פלאגין, כל הערת ביקורת וכל אישור נשארים גלויים לכולם.</p>
+      </div>
+      <div class="keys">
+        <div class="key"><b>Claude עובר על הקוד</b><p>הערות בתוך הקוד כמו בביקורת קוד רגילה: אבטחה, hooks וסקריפטים, קריאות רשת, ניסוחים שמנסים להשפיע על Claude, ואיכות התיאור.</p></div>
+        <div class="key"><b>מנהל הקהילה מאשר</b><p>אחרי ש-Claude מאשר, מנהל הקהילה מקבל בקשת ביקורת ומחליט אם למזג. בלי האישור הזה אי אפשר למזג.</p></div>
+        <div class="key"><b>מה שאושר זה מה שמותקן</b><p>הקוד נשמר באותו ריפו, כך שהגרסה שעברה ביקורת היא בדיוק הגרסה שמגיעה אליכם.</p></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="k">שלב 1</span><b>בונים</b><p>כותבים סקיל, agent, פקודה, hook או שרת MCP.</p></div>
+      <div class="step"><span class="k">שלב 2</span><b>פותחים PR</b><p>פלאגין אחד בכל PR, עם README שמסביר מה הוא עושה.</p></div>
+      <div class="step"><span class="k">שלב 3</span><b>Claude בודק</b><p>בדיקות מבנה אוטומטיות וביקורת עם הערות בקוד.</p></div>
+      <div class="step"><span class="k">שלב 4</span><b>מאשרים</b><p>מנהל הקהילה עובר על ה-PR ומאשר.</p></div>
+      <div class="step"><span class="k">שלב 5</span><b>זמין לכולם</b><p>הפלאגין מופיע ב-<code>/plugin</code> של כל מי שהוסיף את המרקטפלייס.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band catalog" id="plugins">
+  <div class="wrap">
+    <h2>הפלאגינים</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="חיפוש לפי שם, תיאור או תגית" aria-label="חיפוש פלאגינים">
+      <div class="chips" id="cats" role="group" aria-label="סינון לפי קטגוריה"></div>
+    </div>
+    <div class="grid" id="list" aria-live="polite"><p class="empty">טוען את הפלאגינים...</p></div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <div>
+      <h2>יש לכם סקיל שאתם משתמשים בו כל יום?</h2>
+      <p>שתפו אותו עם הקהילה. הפלאגין Plugin Starter בונה לכם את כל המבנה, ממלא את הרשומה במרקטפלייס ובודק שהכול תקין לפני שאתם פותחים PR.</p>
+      <ol>
+        <li>עושים fork ל-<code>coders-clan/marketplace</code> ו-clone למחשב.</li>
+        <li>מתקינים את <code>plugin-starter@coders-clan</code> ומריצים <code>/plugin-starter:new-plugin</code>.</li>
+        <li>פותחים Pull Request ומחכים להערות של Claude.</li>
+      </ol>
+      <a class="cta" href="https://github.com/coders-clan/marketplace/blob/main/CONTRIBUTING.he.md">מדריך ההגשה</a><a class="cta ghost" href="https://github.com/coders-clan/marketplace/compare">פתיחת PR</a>
+    </div>
+    <div class="install" style="background:var(--code)">
+      <div class="cmd"><code>/plugin install plugin-starter@coders-clan</code><button class="copy" type="button" data-copy="/plugin install plugin-starter@coders-clan">העתקה</button></div>
+      <div class="cmd"><code>/plugin-starter:new-plugin</code><button class="copy" type="button" data-copy="/plugin-starter:new-plugin">העתקה</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Coders Clan, קהילת מפתחים ישראלית</span>
+    <span><a href="https://linktr.ee/coders_clan">כל הערוצים של הקהילה</a> · <a href="https://github.com/coders-clan/marketplace">הקוד ב-GitHub</a> · <a href="https://github.com/coders-clan/marketplace/blob/main/SECURITY.md">דיווח על בעיית אבטחה</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const repo = "https://github.com/coders-clan/marketplace/tree/main/";
+const catNames = {tooling:"כלים",productivity:"פרודוקטיביות",testing:"בדיקות",security:"אבטחה",devops:"DevOps",frontend:"פרונטאנד",backend:"בקאנד",data:"דאטה",ai:"AI",docs:"תיעוד",git:"Git",learning:"למידה"};
+const catName = (c) => catNames[c] || c;
+let plugins = [];
+let cat = "";
+
+const parts = (p) => {
+  const out = [];
+  if (p.skills.length) out.push(`<span>${p.skills.length} סקילים</span>`);
+  if (p.agents.length) out.push(`<span>${p.agents.length} agents</span>`);
+  if (p.commands.length) out.push(`<span>${p.commands.length} פקודות</span>`);
+  if (p.hooks) out.push(`<span class="warn">hooks</span>`);
+  if (p.mcp) out.push(`<span class="warn">שרת MCP</span>`);
+  return out.join("");
+};
+
+const card = (p) => `<article class="card">
+  <div class="top"><h3><a href="${esc(repo + p.path)}">${esc(p.displayName)}</a></h3><span class="meta">${p.version ? "v" + esc(p.version) : ""}</span></div>
+  <p class="meta">${p.author ? "מאת " + esc(p.author) : ""}${p.category ? " · " + esc(catName(p.category)) : ""}${p.license ? " · " + esc(p.license) : ""}</p>
+  <p class="desc">${esc(p.description)}</p>
+  <div class="parts">${parts(p)}</div>
+  ${p.skills.length ? `<ul class="skills">${p.skills.map((s) => `<li><code>/${esc(p.name)}:${esc(s.name)}</code> <span>${esc(s.description.length > 140 ? s.description.slice(0, 140) + "..." : s.description)}</span></li>`).join("")}</ul>` : ""}
+  <div class="cmd"><code>/plugin install ${esc(p.name)}@coders-clan</code><button class="copy" type="button" data-copy="/plugin install ${esc(p.name)}@coders-clan">העתקה</button></div>
+</article>`;
+
+const render = () => {
+  const q = $("q").value.trim().toLowerCase();
+  const shown = plugins.filter((p) => (!cat || p.category === cat) && (!q || [p.name, p.displayName, p.description, p.author, ...(p.tags || []), ...p.skills.map((s) => s.name + " " + s.description)].join(" ").toLowerCase().includes(q)));
+  $("list").innerHTML = shown.length ? shown.map(card).join("") : `<p class="empty">לא נמצאו פלאגינים. אולי זה הפלאגין שאתם תכתבו?</p>`;
+};
+
+const renderCats = () => {
+  const cats = [...new Set(plugins.map((p) => p.category).filter(Boolean))];
+  $("cats").innerHTML = [["", "הכול"], ...cats.map((c) => [c, catName(c)])].map(([v, l]) => `<button class="chip" type="button" data-cat="${esc(v)}" aria-pressed="${v === cat}">${esc(l)}</button>`).join("");
+};
+
+document.addEventListener("click", async (e) => {
+  const chip = e.target.closest("[data-cat]");
+  if (chip) { cat = chip.dataset.cat; renderCats(); render(); return; }
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "הועתק"; } catch { btn.textContent = "סמנו והעתיקו"; }
+  setTimeout(() => { btn.textContent = "העתקה"; }, 1600);
+});
+$("q").addEventListener("input", render);
+
+fetch("catalog.json").then((r) => r.json()).then((data) => {
+  plugins = data.plugins || [];
+  $("nPlugins").textContent = plugins.length;
+  $("nSkills").textContent = plugins.reduce((n, p) => n + p.skills.length, 0);
+  $("nAuthors").textContent = new Set(plugins.map((p) => p.author).filter(Boolean)).size;
+  renderCats();
+  render();
+}).catch(() => { $("list").innerHTML = `<p class="empty">לא הצלחנו לטעון את רשימת הפלאגינים. אפשר לראות אותה ב-GitHub.</p>`; });
+}
+</script>
+</body>
+</html>

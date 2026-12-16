@@ -90,3 +90,12 @@ Skills, agents, commands, hooks ושרתי MCP, הכל מתקבל. קראו את
 לכל פלאגין יש רישיון משלו ב-`plugin.json`. כל השאר בריפו תחת [MIT](LICENSE).
 
 </div>
+
+<div dir="rtl">
+
+## קהילה
+
+- [קוד התנהגות](CODE_OF_CONDUCT.md)
+- [מדיניות אבטחה](SECURITY.md)
+
+</div>

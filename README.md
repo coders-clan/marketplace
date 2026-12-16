@@ -66,3 +66,8 @@ Coders Clan on all platforms: https://linktr.ee/coders_clan
 ## License
 
 Each plugin carries its own license in its `plugin.json`. Everything else in this repository is [MIT](LICENSE).
+
+## Community
+
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
