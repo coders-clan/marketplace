@@ -11,7 +11,8 @@ Settings > General > Danger Zone > Change visibility > Public.
 Settings > Secrets and variables > Actions.
 
 - Secret `ANTHROPIC_API_KEY`: a Claude API key for the review workflow. To bill a Claude subscription instead, add `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token` and change `anthropic_api_key` to `claude_code_oauth_token` in `.github/workflows/claude-review.yml`.
-- Variable `MARKETPLACE_MAINTAINER`: the GitHub username that gets the review request after Claude approves.
+- Team `@coders-clan/coders-clan-founders`: owns every file through `.github/CODEOWNERS`, gets the review request after Claude approves, and one approval from a member is required to merge. Add or remove founders on the team page at https://github.com/orgs/coders-clan/teams/coders-clan-founders. The team needs Write or Maintain access to this repo.
+- Variable `MARKETPLACE_MAINTAINER` (optional): a GitHub username that gets the review request if requesting the team fails.
 
 ## 3. Protect main
 
@@ -63,5 +64,5 @@ The page in `site/` is built from `.claude-plugin/marketplace.json` and each plu
 
 1. A member opens a pull request.
 2. Validate and Claude Review run.
-3. Claude leaves inline comments. When it approves, it requests a review from `MARKETPLACE_MAINTAINER` and mentions them.
-4. The maintainer reviews and merges.
+3. Claude leaves inline comments. When it approves, it requests a review from the Coders Clan Founders team and mentions it.
+4. A founder reviews and merges.

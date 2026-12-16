@@ -72,7 +72,7 @@ claude plugin install <plugin-name>@coders-clan
 
 1. **Validate** בודק את המבנה. תקנו כל מה שהוא מדווח.
 2. **Claude Review** קורא כל קובץ שהשתנה ומשאיר הערות בשורות הקוד על אבטחה, prompt injection, התאמה לתיאור ואיכות. דחפו תיקונים לאותו branch ו-Claude יבדוק שוב.
-3. אחרי ש-Claude מאשר, **מנהל** עובר וממזג. צריך את שני האישורים.
+3. אחרי ש-Claude מאשר, **אחד מצוות Coders Clan Founders** עובר וממזג. צריך את שני האישורים.
 
 ## עדכון פלאגין
 
