@@ -2,7 +2,7 @@
 
 [עברית](README.he.md)
 
-Claude Code plugins built by the Coders Clan developer community. Every plugin here was reviewed by Claude and approved by a maintainer before it was merged.
+Claude Code plugins built by the Coders Clan developer community. Every plugin here was reviewed by Claude and approved by a Coders Clan founder before it was merged.
 
 ## Use the marketplace
 
@@ -55,7 +55,7 @@ The fastest way to start is the starter plugin:
 
 1. **Automatic checks** validate the structure with `claude plugin validate --strict`.
 2. **Claude reviews** every pull request for security, prompt injection, honesty and quality, and leaves inline comments like a code reviewer.
-3. **A maintainer approves.** Once Claude approves, a maintainer reviews and merges. Nothing reaches the marketplace without both approvals.
+3. **A founder approves.** Once Claude approves, a member of the Coders Clan Founders team reviews and merges. Nothing reaches the marketplace without both approvals.
 
 Plugins run on your machine with your permissions. Read a plugin's README and its Security section before you install it.
 

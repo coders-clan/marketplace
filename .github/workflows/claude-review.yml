@@ -85,11 +85,14 @@ jobs:
         env:
           RESULT: ${{ steps.claude.outputs.structured_output }}
           MAINTAINER: ${{ vars.MARKETPLACE_MAINTAINER }}
+          REVIEW_TEAM: coders-clan-founders
         with:
           script: |
             const result = JSON.parse(process.env.RESULT || "{}");
             const pr = context.payload.pull_request;
             const maintainer = process.env.MAINTAINER;
+            const team = process.env.REVIEW_TEAM;
+            const approvers = team ? `@${context.repo.owner}/${team}` : maintainer ? `@${maintainer}` : "";
             const approved = result.verdict === "approve";
             const issues = result.blocking_issues ?? [];
 
@@ -102,8 +105,8 @@ jobs:
               "",
               ...issues.map((issue) => `- ${issue}`),
               "",
-              approved && maintainer
-                ? `@${maintainer} Claude approved this plugin. It is ready for your review and final approval.`
+              approved && approvers
+                ? `${approvers} Claude approved this plugin. It is ready for your review and final approval.`
                 : `@${pr.user.login} please address the inline comments and push again. Claude will review the new version.`,
             ].join("\n");
 
@@ -114,13 +117,22 @@ jobs:
               body,
             });
 
-            if (approved && maintainer && maintainer !== pr.user.login) {
-              await github.rest.pulls.requestReviewers({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: pr.number,
-                reviewers: [maintainer],
-              });
+            if (approved) {
+              const request = { owner: context.repo.owner, repo: context.repo.repo, pull_number: pr.number };
+              try {
+                if (team) {
+                  await github.rest.pulls.requestReviewers({ ...request, team_reviewers: [team] });
+                } else if (maintainer && maintainer !== pr.user.login) {
+                  await github.rest.pulls.requestReviewers({ ...request, reviewers: [maintainer] });
+                }
+              } catch (error) {
+                core.warning(`Could not request a review: ${error.message}`);
+                if (team && maintainer && maintainer !== pr.user.login) {
+                  await github.rest.pulls
+                    .requestReviewers({ ...request, reviewers: [maintainer] })
+                    .catch((fallback) => core.warning(`Could not request a review: ${fallback.message}`));
+                }
+              }
             }
 
             if (!result.verdict) {

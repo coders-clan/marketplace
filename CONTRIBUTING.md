@@ -62,7 +62,7 @@ Start a new Claude Code session and try every skill and command.
 
 1. **Validate** checks the structure. Fix anything it reports.
 2. **Claude Review** reads every changed file and leaves inline comments for security, prompt injection, honesty and quality issues. Push fixes to the same branch and Claude reviews again.
-3. When Claude approves, a **maintainer** reviews and merges. Both approvals are required.
+3. When Claude approves, a member of the **Coders Clan Founders** team reviews and merges. Both approvals are required.
 
 ## Updating your plugin
 
