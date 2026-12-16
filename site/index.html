@@ -4,133 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coders Clan Marketplace</title>
-<meta name="claude:search" content="דף נחיתה בעברית למרקטפלייס פלאגינים של Claude Code שנבנה על ידי קהילת מפתחים. מסביר את הרעיון, איך כל פלאגין עובר ביקורת של Claude ואישור ידני, ומציג קטלוג פלאגינים עם חיפוש ופקודות התקנה. A Hebrew landing page and plugin catalog for a community Claude Code plugin marketplace.">
-<meta name="description" content="פלאגינים ל-Claude Code שנבנו על ידי קהילת Coders Clan. כל פלאגין עובר ביקורת קוד של Claude ואישור ידני לפני שהוא נכנס.">
+<meta name="claude:search" content="דף נחיתה כהה בעברית למרקטפלייס הסקילים והפלאגינים של קהילת המפתחים Coders Clan ל-Claude Code. מציג את הסקילים הזמינים עם חיפוש ופקודות התקנה, מסביר על הקהילה ועל תהליך האישור של כל פלאגין. A dark Hebrew landing page and skills catalog for a community Claude Code plugin marketplace.">
+<meta name="description" content="הסקילים והפלאגינים של קהילת Coders Clan ל-Claude Code. כל פלאגין עובר ביקורת קוד של Claude ואישור ידני לפני שהוא נכנס.">
+<meta name="theme-color" content="#0d0b16">
+<link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef8);--soft:light-dark(#5d6470,#a3a9bd);--line:light-dark(#e3e5ea,#252839);--panel:light-dark(#f4f5f8,#151726);--blue:#1d2bd8;--blue-ink:light-dark(#1d2bd8,#8f99ff);--hero:light-dark(#1d2bd8,#121a7a);--ok:light-dark(#1a7f37,#4ac26b);--code:light-dark(#0f1117,#07080f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0d0b16;--bg2:#13101f;--panel:#1a1630;--line:#2c2648;--ink:#f1eefa;--soft:#a9a2c4;--purple:#8b55ff;--purple2:#b18cff;--mint:#4ee0a6;--amber:#ffc857;--code:#08070f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.05;margin:0}
-h1{font-size:clamp(36px,5.2vw,56px);font-weight:900}
-h2{font-size:clamp(30px,3.6vw,42px)}
-h3{font-size:22px}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(30px,3.8vw,44px)}
+h3{font-size:20px;font-weight:700}
 p{margin:0}
-a{color:var(--blue-ink)}
-code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-pre,.scroll{overflow-x:auto}
+a{color:var(--purple2)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 code{overflow-wrap:anywhere}
-.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;padding:12px max(5vw,16px);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-nav b{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:20px;margin-inline-end:auto}
-nav a{color:#fff;text-decoration:none;opacity:.9;padding:10px 0}
-nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
-.hero{background:var(--hero);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
-.hero p.lead{font-size:19px;margin:20px 0 28px;max-width:34em;color:#e1e4ff}
-.install{background:#0b1050;border-radius:14px;padding:6px}
-.cmd{display:flex;align-items:center;gap:8px;padding:8px 10px}
-.cmd+.cmd{border-top:1px solid #222a8a}
-.cmd code{flex:1;direction:ltr;text-align:left;color:#fff;font-size:14.5px}
-.cmd small{color:#aab1ff;font-size:13px;white-space:nowrap}
+.lede{font-size:18px;color:var(--soft);margin-top:14px;max-width:40em}
+nav{position:sticky;top:0;z-index:5;background:#0d0b16e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav .logo{margin-inline-end:auto;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700}
+nav .logo img{height:30px;width:auto;display:block}
+nav .logo span{color:var(--soft);font-weight:500;border-inline-start:1px solid var(--line);padding-inline-start:10px}
+nav a.l{color:var(--ink);text-decoration:none;opacity:.85;padding:10px 0;font-size:15.5px}
+nav a.l:hover{opacity:1;color:var(--purple2)}
+.gh{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.gh:hover{border-color:var(--purple)}
+.hero{background:radial-gradient(1100px 520px at 85% -10%,#3b1f8f 0%,transparent 60%),radial-gradient(800px 400px at 0% 110%,#1c1046 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--purple2);border:1px solid #3a2d6b;background:#1a1236;border-radius:99px;padding:4px 12px;margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+.hero .lede{margin:20px 0 30px;font-size:19px}
+.term{background:var(--code);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cmd{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}
+.cmd+.cmd{border-top:1px solid var(--line)}
+.cmd code{flex:1;direction:ltr;text-align:left;color:#e8e3ff;font-size:14.5px}
+.cmd code::before{content:"> ";color:var(--purple)}
+.cmd small{color:var(--soft);font-size:13px;white-space:nowrap}
 button{font:inherit;cursor:pointer}
-.copy{min-height:44px;min-width:64px;border-radius:10px;border:1px solid #3b46c9;background:#16208f;color:#fff;font-size:14px;padding:0 12px}
-.copy:hover{background:#2532c0}
-.copy:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
-.counts{display:flex;gap:32px;margin-top:28px;flex-wrap:wrap}
-.counts div{font-size:15px;color:#c9ceff}
-.counts strong{display:block;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:40px;color:#fff;line-height:1}
-.pr{margin:0;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 30px 60px -20px #0006;overflow:hidden}
-.pr header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
-.pill{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ok);color:#fff}
-.pr header b{font-size:17px}
+.copy{min-height:44px;min-width:66px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;padding:0 12px}
+.copy:hover{border-color:var(--purple);background:#241d44}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--purple2);outline-offset:2px}
+.counts{display:flex;gap:clamp(24px,4vw,48px);margin-top:30px;flex-wrap:wrap}
+.counts div{font-size:15px;color:var(--soft)}
+.counts strong{display:block;font-size:42px;color:var(--ink);line-height:1;font-weight:800}
+.counts strong.p{color:var(--purple2)}
+.pr{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -30px #000,0 0 120px -40px #8b55ff88;overflow:hidden}
+.pr header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line);direction:ltr}
+.pill{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:#1f7a4d;color:#fff}
+.pr header b{font-size:16px}
 .pr header span{color:var(--soft)}
-.file{font-size:13px;padding:8px 18px;background:var(--panel);border-bottom:1px solid var(--line);direction:ltr;text-align:left}
-.diff{background:var(--code);color:#d7dbe8;font-size:13px;direction:ltr;text-align:left;padding:10px 0}
+.file{font-size:13px;padding:8px 18px;background:var(--panel);border-bottom:1px solid var(--line);direction:ltr;text-align:left;color:var(--soft)}
+.diff{background:var(--code);color:#cfc9e6;font-size:13px;direction:ltr;text-align:left;padding:10px 0;overflow-x:auto}
 .diff div{padding:1px 18px;white-space:pre}
-.diff .add{background:#12351f;color:#a6f0b8}
-.note{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#c96442}
-.ava.me{background:var(--blue)}
+.diff .add{background:#0f2d20;color:#8af0bd}
+.note{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#c96442;font-size:15px}
+.ava.me{background:var(--purple)}
 .note p{font-size:15px}
 .note small{color:var(--soft);font-size:13px}
-.checks{padding:12px 18px;display:grid;gap:8px;font-size:14.5px}
+.checks{padding:12px 18px 16px;display:grid;gap:8px;font-size:14.5px}
 .checks div{display:flex;gap:8px;align-items:center}
-.checks svg{flex:none;color:var(--ok)}
-.sample{font-size:13px;color:#c9ceff;margin-top:10px}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
-.step{padding:22px 18px 22px 0;border-top:4px solid var(--line);position:relative}
-.step:nth-child(3),.step:nth-child(4){border-top-color:var(--blue)}
-.step b{display:block;font-size:18px;margin-bottom:6px}
-.step p{color:var(--soft);font-size:15px;padding-inline-end:12px}
-.step .k{display:inline-block;font-size:13px;font-weight:700;color:var(--blue-ink);margin-bottom:8px}
-.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.idea p{font-size:17px;margin-top:16px;max-width:36em}
-.keys{display:grid;gap:14px}
-.key{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel)}
-.key b{font-size:18px}
-.key p{font-size:15px;margin-top:6px;color:var(--soft)}
-.catalog{background:var(--panel)}
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
-#q{flex:1 1 260px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Heebo,sans-serif;padding:0 16px}
+.checks svg{flex:none;color:var(--mint)}
+.sample{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
+.skillsband{background:var(--bg2);border-block:1px solid var(--line)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0}
+#q{flex:1 1 280px;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Heebo,sans-serif;padding:0 16px}
+#q::placeholder{color:#7d769a}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-size:15px}
-.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.chip[aria-pressed=true]{background:var(--purple);border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s}
+.card:hover{border-color:#5b3fb0}
 .card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.card h3 a{color:inherit;text-decoration:none}
-.card h3 a:hover{text-decoration:underline}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--purple2)}
 .meta{font-size:13.5px;color:var(--soft)}
-.desc{direction:auto;text-align:start}
+.desc{text-align:start}
 .parts{display:flex;gap:6px;flex-wrap:wrap}
-.parts span{font-size:13px;border-radius:8px;padding:2px 10px;background:var(--panel);border:1px solid var(--line)}
-.parts span.warn{border-color:#d9a400;color:light-dark(#7a5a00,#ffd84d)}
-.skills{margin:0;padding:0;list-style:none;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
-.skills li{font-size:14.5px}
-.skills code{font-size:13.5px;color:var(--blue-ink)}
-.skills span{color:var(--soft);direction:auto}
-.card .cmd{background:var(--code);border-radius:10px;margin-top:auto}
-.card .copy{background:#1c1f30;border-color:#353a55}
-.empty{padding:40px;text-align:center;color:var(--soft)}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.join p{font-size:17px;margin-top:14px;max-width:34em}
-.join ol{margin:20px 0 0;padding-inline-start:22px;display:grid;gap:8px;font-size:16px}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;margin-top:24px}
-.cta.ghost{background:transparent;color:var(--blue-ink);border:1px solid var(--blue-ink);margin-inline-start:10px}
+.parts span{font-size:13px;border-radius:8px;padding:2px 10px;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.parts span.warn{border-color:#6b5420;color:var(--amber)}
+.skills{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.skills li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.skills code{font-size:14px;color:var(--purple2);direction:ltr;text-align:right}
+.skills span{color:var(--soft);font-size:14.5px;text-align:start}
+.card .term{margin-top:auto}
+.empty{padding:48px 20px;text-align:center;color:var(--soft);grid-column:1/-1}
+.community .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.big div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.big strong{display:block;font-size:clamp(34px,4.4vw,52px);line-height:1;font-weight:800;color:var(--purple2)}
+.big span{color:var(--soft);font-size:15px;display:block;margin-top:8px}
+.big div.wide{grid-column:1/-1}
+.channels{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.channels span{font-size:14px;border-radius:99px;padding:4px 12px;border:1px solid var(--line);color:var(--ink)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;margin-top:26px}
+.cta:hover{background:#9a6bff}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-inline-start:10px}
+.cta.ghost:hover{border-color:var(--purple)}
+.how{background:var(--bg2);border-block:1px solid var(--line)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.key .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#2a1d55;color:var(--purple2);font-weight:800;margin-bottom:14px}
+.key p{font-size:15px;margin-top:8px;color:var(--soft)}
+.flow{display:flex;margin-top:28px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.flow div{flex:1 1 150px;padding:14px 16px;background:var(--bg);font-size:15px;border-inline-start:1px solid var(--line)}
+.flow div:first-child{border-inline-start:0}
+.flow div.on{background:#1d1540;color:var(--purple2);font-weight:700}
+.flow small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.join ol{margin:22px 0 0;padding-inline-start:22px;display:grid;gap:10px;font-size:16.5px}
+.join ol code{color:var(--purple2)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
-footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:900px){.hero .wrap,.idea,.join .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step{padding:16px 0}nav{position:static}}
-@media(max-width:600px){nav a.hide{display:none}.cmd small{display:none}.cta.ghost{margin-inline-start:0}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer img{height:26px;width:auto;display:block}
+@media(max-width:900px){.hero .wrap,.community .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}nav{position:static}}
+@media(max-width:600px){nav a.l.hide,nav .logo span{display:none}.cmd small{display:none}.cta.ghost{margin-inline-start:0}.big{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <nav aria-label="ניווט">
-  <b>Coders Clan Marketplace</b>
-  <a href="#plugins">הפלאגינים</a>
-  <a class="hide" href="#how">איך זה עובד</a>
-  <a href="#join">להוסיף פלאגין</a>
-  <a href="https://github.com/coders-clan/marketplace">GitHub</a>
+  <a class="logo" href="#top"><img src="logo.png" alt="Coders Clan" width="1042" height="180"><span>Marketplace</span></a>
+  <a class="l" href="#skills">סקילים</a>
+  <a class="l hide" href="#community">הקהילה</a>
+  <a class="l hide" href="#how">איך זה עובד</a>
+  <a class="l" href="#join">להוסיף סקיל</a>
+  <a class="gh" href="https://github.com/coders-clan/marketplace">GitHub</a>
 </nav>
 
-<header class="hero band">
+<header class="hero band" id="top">
   <div class="wrap">
     <div>
-      <h1>פלאגינים ל-Claude Code, מהקהילה לקהילה</h1>
-      <p class="lead">כל פלאגין כאן נכתב על ידי מפתח או מפתחת מקהילת Coders Clan, עבר ביקורת קוד של Claude ואושר ידנית לפני שנכנס. מתקינים פעם אחת ומקבלים את כל מה שהקהילה בנתה.</p>
-      <div class="install" aria-label="התקנה">
-        <div class="cmd"><small>1. מוסיפים את המרקטפלייס</small><code>/plugin marketplace add coders-clan/marketplace</code><button class="copy" type="button" data-copy="/plugin marketplace add coders-clan/marketplace">העתקה</button></div>
-        <div class="cmd"><small>2. מתקינים פלאגין</small><code>/plugin install plugin-starter@coders-clan</code><button class="copy" type="button" data-copy="/plugin install plugin-starter@coders-clan">העתקה</button></div>
+      <span class="tag"><i></i>מרקטפלייס פתוח ל-Claude Code</span>
+      <h1>הסקילים של Coders Clan, בפקודה אחת</h1>
+      <p class="lede">סקילים, agents ופקודות ל-Claude Code שמפתחים ומפתחות מהקהילה בנו לעבודה היומיומית שלהם. כל אחד מהם עבר ביקורת קוד של Claude ואישור ידני לפני שנכנס.</p>
+      <div class="term" aria-label="התקנה">
+        <div class="cmd"><small>מוסיפים את המרקטפלייס</small><code>/plugin marketplace add coders-clan/marketplace</code><button class="copy" type="button" data-copy="/plugin marketplace add coders-clan/marketplace">העתקה</button></div>
+        <div class="cmd"><small>רואים מה יש</small><code>/plugin</code><button class="copy" type="button" data-copy="/plugin">העתקה</button></div>
       </div>
       <div class="counts">
+        <div><strong class="p" id="nSkills">-</strong>סקילים</div>
         <div><strong id="nPlugins">-</strong>פלאגינים</div>
-        <div><strong id="nSkills">-</strong>סקילים</div>
         <div><strong id="nAuthors">-</strong>יוצרים</div>
       </div>
     </div>
@@ -152,38 +173,50 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   </div>
 </header>
 
-<section class="band" id="how">
+<section class="band skillsband" id="skills">
   <div class="wrap">
-    <div class="idea">
-      <div>
-        <h2>שני מפתחות לכל פלאגין</h2>
-        <p>פלאגין ל-Claude Code יכול להריץ פקודות, לקרוא קבצים ולדבר עם שרתים, ולכן חשוב לדעת מה מתקינים. במרקטפלייס הזה כל סוג של פלאגין מתקבל, אבל שום דבר לא נכנס בלי שני אישורים: ביקורת של Claude שעוברת על כל שורה, ואישור של מנהל הקהילה.</p>
-        <p>הכול פתוח ב-GitHub. כל פלאגין, כל הערת ביקורת וכל אישור נשארים גלויים לכולם.</p>
-      </div>
-      <div class="keys">
-        <div class="key"><b>Claude עובר על הקוד</b><p>הערות בתוך הקוד כמו בביקורת קוד רגילה: אבטחה, hooks וסקריפטים, קריאות רשת, ניסוחים שמנסים להשפיע על Claude, ואיכות התיאור.</p></div>
-        <div class="key"><b>מנהל הקהילה מאשר</b><p>אחרי ש-Claude מאשר, מנהל הקהילה מקבל בקשת ביקורת ומחליט אם למזג. בלי האישור הזה אי אפשר למזג.</p></div>
-        <div class="key"><b>מה שאושר זה מה שמותקן</b><p>הקוד נשמר באותו ריפו, כך שהגרסה שעברה ביקורת היא בדיוק הגרסה שמגיעה אליכם.</p></div>
-      </div>
+    <h2>מה יש במרקטפלייס</h2>
+    <p class="lede">כל כרטיס הוא פלאגין, עם הסקילים שבתוכו ופקודת ההתקנה שלו. הרשימה מתעדכנת לבד בכל פעם שפלאגין חדש מאושר.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="חיפוש סקיל, פלאגין או תגית" aria-label="חיפוש סקילים ופלאגינים">
+      <div class="chips" id="cats" role="group" aria-label="סינון לפי קטגוריה"></div>
     </div>
-    <div class="steps">
-      <div class="step"><span class="k">שלב 1</span><b>בונים</b><p>כותבים סקיל, agent, פקודה, hook או שרת MCP.</p></div>
-      <div class="step"><span class="k">שלב 2</span><b>פותחים PR</b><p>פלאגין אחד בכל PR, עם README שמסביר מה הוא עושה.</p></div>
-      <div class="step"><span class="k">שלב 3</span><b>Claude בודק</b><p>בדיקות מבנה אוטומטיות וביקורת עם הערות בקוד.</p></div>
-      <div class="step"><span class="k">שלב 4</span><b>מאשרים</b><p>מנהל הקהילה עובר על ה-PR ומאשר.</p></div>
-      <div class="step"><span class="k">שלב 5</span><b>זמין לכולם</b><p>הפלאגין מופיע ב-<code>/plugin</code> של כל מי שהוסיף את המרקטפלייס.</p></div>
+    <div class="grid" id="list" aria-live="polite"><p class="empty">טוען את הסקילים...</p></div>
+  </div>
+</section>
+
+<section class="band community" id="community">
+  <div class="wrap">
+    <div>
+      <h2>קהילה של מפתחים שבונים ביחד</h2>
+      <p class="lede">Coders Clan היא קהילה ישראלית של מפתחים ומפתחות שמשתפים ידע, עוזרים אחד לשני ונפגשים במיטאפים. המרקטפלייס הוא המקום שבו הידע הזה הופך לכלים: מי שבנה סקיל שחוסך לו זמן משתף אותו, וכל הקהילה נהנית ממנו.</p>
+      <div class="channels"><span>WhatsApp</span><span>Facebook</span><span>LinkedIn</span><span>GitHub</span><span>מיטאפים</span></div>
+      <a class="cta" href="https://linktr.ee/coders_clan">להצטרף לקהילה</a>
+    </div>
+    <div class="big">
+      <div class="wide"><strong>1,200+</strong><span>מפתחים ומפתחות בקהילה</span></div>
+      <div><strong id="nSkills2">-</strong><span>סקילים שהקהילה שיתפה</span></div>
+      <div><strong>2</strong><span>אישורים לכל פלאגין: Claude ומנהל הקהילה</span></div>
     </div>
   </div>
 </section>
 
-<section class="band catalog" id="plugins">
+<section class="band how" id="how">
   <div class="wrap">
-    <h2>הפלאגינים</h2>
-    <div class="tools">
-      <input id="q" type="search" placeholder="חיפוש לפי שם, תיאור או תגית" aria-label="חיפוש פלאגינים">
-      <div class="chips" id="cats" role="group" aria-label="סינון לפי קטגוריה"></div>
+    <h2>שני מפתחות לכל פלאגין</h2>
+    <p class="lede">פלאגין ל-Claude Code יכול להריץ פקודות, לקרוא קבצים ולדבר עם שרתים, ולכן חשוב לדעת מה מתקינים. כל סוג של פלאגין מתקבל, אבל שום דבר לא נכנס בלי שני אישורים, והכול גלוי ב-GitHub.</p>
+    <div class="keys">
+      <div class="key"><span class="n">1</span><h3>Claude עובר על הקוד</h3><p>הערות בתוך הקוד, כמו בביקורת קוד רגילה: אבטחה, hooks וסקריפטים, קריאות רשת, ניסוחים שמנסים להשפיע על Claude ואיכות התיאור.</p></div>
+      <div class="key"><span class="n">2</span><h3>מנהל הקהילה מאשר</h3><p>אחרי ש-Claude מאשר, מנהל הקהילה מקבל בקשת ביקורת ומחליט אם למזג. בלי האישור הזה אי אפשר למזג.</p></div>
+      <div class="key"><span class="n">3</span><h3>מה שאושר זה מה שמותקן</h3><p>הקוד נשמר באותו ריפו, כך שהגרסה שעברה ביקורת היא בדיוק הגרסה שמגיעה אליכם.</p></div>
     </div>
-    <div class="grid" id="list" aria-live="polite"><p class="empty">טוען את הפלאגינים...</p></div>
+    <div class="flow">
+      <div>בונים<small>סקיל, agent, פקודה או hook</small></div>
+      <div>פותחים PR<small>פלאגין אחד בכל PR</small></div>
+      <div class="on">Claude בודק<small>הערות בקוד</small></div>
+      <div class="on">מנהל מאשר<small>ממזג ל-main</small></div>
+      <div>זמין לכולם<small>ב-/plugin של כל אחד</small></div>
+    </div>
   </div>
 </section>
 
@@ -191,15 +224,15 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   <div class="wrap">
     <div>
       <h2>יש לכם סקיל שאתם משתמשים בו כל יום?</h2>
-      <p>שתפו אותו עם הקהילה. הפלאגין Plugin Starter בונה לכם את כל המבנה, ממלא את הרשומה במרקטפלייס ובודק שהכול תקין לפני שאתם פותחים PR.</p>
+      <p class="lede">שתפו אותו עם הקהילה. הפלאגין Plugin Starter בונה את כל המבנה, ממלא את הרשומה במרקטפלייס ובודק שהכול תקין לפני שאתם פותחים PR.</p>
       <ol>
         <li>עושים fork ל-<code>coders-clan/marketplace</code> ו-clone למחשב.</li>
         <li>מתקינים את <code>plugin-starter@coders-clan</code> ומריצים <code>/plugin-starter:new-plugin</code>.</li>
         <li>פותחים Pull Request ומחכים להערות של Claude.</li>
       </ol>
-      <a class="cta" href="https://github.com/coders-clan/marketplace/blob/main/CONTRIBUTING.he.md">מדריך ההגשה</a><a class="cta ghost" href="https://github.com/coders-clan/marketplace/compare">פתיחת PR</a>
+      <a class="cta" href="https://github.com/coders-clan/marketplace/blob/main/CONTRIBUTING.he.md">מדריך ההגשה</a><a class="cta ghost" href="https://github.com/coders-clan/marketplace">לריפו ב-GitHub</a>
     </div>
-    <div class="install" style="background:var(--code)">
+    <div class="term">
       <div class="cmd"><code>/plugin install plugin-starter@coders-clan</code><button class="copy" type="button" data-copy="/plugin install plugin-starter@coders-clan">העתקה</button></div>
       <div class="cmd"><code>/plugin-starter:new-plugin</code><button class="copy" type="button" data-copy="/plugin-starter:new-plugin">העתקה</button></div>
     </div>
@@ -208,7 +241,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 
 <footer class="band">
   <div class="wrap">
-    <span>Coders Clan, קהילת מפתחים ישראלית</span>
+    <img src="logo.png" alt="Coders Clan" width="1042" height="180">
     <span><a href="https://linktr.ee/coders_clan">כל הערוצים של הקהילה</a> · <a href="https://github.com/coders-clan/marketplace">הקוד ב-GitHub</a> · <a href="https://github.com/coders-clan/marketplace/blob/main/SECURITY.md">דיווח על בעיית אבטחה</a></span>
   </div>
 </footer>
@@ -223,29 +256,29 @@ const catName = (c) => catNames[c] || c;
 let plugins = [];
 let cat = "";
 
-const parts = (p) => {
-  const out = [];
-  if (p.skills.length) out.push(`<span>${p.skills.length} סקילים</span>`);
-  if (p.agents.length) out.push(`<span>${p.agents.length} agents</span>`);
-  if (p.commands.length) out.push(`<span>${p.commands.length} פקודות</span>`);
-  if (p.hooks) out.push(`<span class="warn">hooks</span>`);
-  if (p.mcp) out.push(`<span class="warn">שרת MCP</span>`);
-  return out.join("");
-};
+const parts = (p) => [
+  p.skills.length ? `<span>${p.skills.length} סקילים</span>` : "",
+  p.agents.length ? `<span>${p.agents.length} agents</span>` : "",
+  p.commands.length ? `<span>${p.commands.length} פקודות</span>` : "",
+  p.hooks ? `<span class="warn">hooks</span>` : "",
+  p.mcp ? `<span class="warn">שרת MCP</span>` : ""
+].join("");
+
+const short = (t) => t.length > 160 ? t.slice(0, 160) + "..." : t;
 
 const card = (p) => `<article class="card">
   <div class="top"><h3><a href="${esc(repo + p.path)}">${esc(p.displayName)}</a></h3><span class="meta">${p.version ? "v" + esc(p.version) : ""}</span></div>
   <p class="meta">${p.author ? "מאת " + esc(p.author) : ""}${p.category ? " · " + esc(catName(p.category)) : ""}${p.license ? " · " + esc(p.license) : ""}</p>
-  <p class="desc">${esc(p.description)}</p>
+  <p class="desc" dir="auto">${esc(p.description)}</p>
+  ${p.skills.length ? `<ul class="skills">${p.skills.map((s) => `<li><code>/${esc(p.name)}:${esc(s.name)}</code><span dir="auto">${esc(short(s.description))}</span></li>`).join("")}</ul>` : ""}
   <div class="parts">${parts(p)}</div>
-  ${p.skills.length ? `<ul class="skills">${p.skills.map((s) => `<li><code>/${esc(p.name)}:${esc(s.name)}</code> <span>${esc(s.description.length > 140 ? s.description.slice(0, 140) + "..." : s.description)}</span></li>`).join("")}</ul>` : ""}
-  <div class="cmd"><code>/plugin install ${esc(p.name)}@coders-clan</code><button class="copy" type="button" data-copy="/plugin install ${esc(p.name)}@coders-clan">העתקה</button></div>
+  <div class="term"><div class="cmd"><code>/plugin install ${esc(p.name)}@coders-clan</code><button class="copy" type="button" data-copy="/plugin install ${esc(p.name)}@coders-clan">העתקה</button></div></div>
 </article>`;
 
 const render = () => {
   const q = $("q").value.trim().toLowerCase();
   const shown = plugins.filter((p) => (!cat || p.category === cat) && (!q || [p.name, p.displayName, p.description, p.author, ...(p.tags || []), ...p.skills.map((s) => s.name + " " + s.description)].join(" ").toLowerCase().includes(q)));
-  $("list").innerHTML = shown.length ? shown.map(card).join("") : `<p class="empty">לא נמצאו פלאגינים. אולי זה הפלאגין שאתם תכתבו?</p>`;
+  $("list").innerHTML = shown.length ? shown.map(card).join("") : `<p class="empty">לא נמצא סקיל כזה. אולי אתם תהיו הראשונים לכתוב אותו?</p>`;
 };
 
 const renderCats = () => {
@@ -265,12 +298,14 @@ $("q").addEventListener("input", render);
 
 fetch("catalog.json").then((r) => r.json()).then((data) => {
   plugins = data.plugins || [];
+  const skills = plugins.reduce((n, p) => n + p.skills.length, 0);
   $("nPlugins").textContent = plugins.length;
-  $("nSkills").textContent = plugins.reduce((n, p) => n + p.skills.length, 0);
+  $("nSkills").textContent = skills;
+  $("nSkills2").textContent = skills;
   $("nAuthors").textContent = new Set(plugins.map((p) => p.author).filter(Boolean)).size;
   renderCats();
   render();
-}).catch(() => { $("list").innerHTML = `<p class="empty">לא הצלחנו לטעון את רשימת הפלאגינים. אפשר לראות אותה ב-GitHub.</p>`; });
+}).catch(() => { $("list").innerHTML = `<p class="empty">לא הצלחנו לטעון את רשימת הסקילים. אפשר לראות אותה ב-GitHub.</p>`; });
 }
 </script>
 </body>
