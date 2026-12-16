@@ -23,7 +23,7 @@ Settings > Rules > Rulesets > New ruleset > Import a ruleset, and choose `.githu
 - Dismisses approvals when new commits are pushed, and requires approval of the latest push
 - Requires all review conversations to be resolved
 - Allows squash merges only
-- Requires the `validate` and `review` checks on an up-to-date branch
+- Lets repository admins bypass at any time, so they can push to main directly and merge their own pull requests
 - Lets repository admins bypass only through a pull request, so a maintainer's own pull requests can still merge
 
 ## 4. General settings
