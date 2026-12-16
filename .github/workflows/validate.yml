@@ -1,0 +1,59 @@
+name: Validate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v4
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the checks from main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: List changed files
+        working-directory: pr
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --name-only "$BASE_SHA"...HEAD > "$RUNNER_TEMP/changed-files.txt"
+
+      - name: Structure checks
+        working-directory: pr
+        run: node "$GITHUB_WORKSPACE/base/scripts/check-pr.mjs" "$RUNNER_TEMP/changed-files.txt"
+
+      - name: Claude plugin validate
+        working-directory: pr
+        run: |
+          claude plugin validate --strict .
+          for plugin in $(grep '^plugins/' "$RUNNER_TEMP/changed-files.txt" | cut -d/ -f2 | sort -u); do
+            if [ -d "plugins/$plugin" ]; then
+              claude plugin validate --strict "plugins/$plugin"
+            fi
+          done

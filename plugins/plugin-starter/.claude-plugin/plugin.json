@@ -1,0 +1,13 @@
+{
+  "name": "plugin-starter",
+  "displayName": "Plugin Starter",
+  "version": "1.0.0",
+  "description": "Scaffolds a new plugin for the Coders Clan marketplace, ready to submit as a pull request",
+  "author": {
+    "name": "Coders Clan",
+    "url": "https://github.com/coders-clan"
+  },
+  "repository": "https://github.com/coders-clan/marketplace",
+  "license": "MIT",
+  "keywords": ["plugins", "scaffolding", "community"]
+}

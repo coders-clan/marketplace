@@ -1,0 +1,17 @@
+{
+  "name": "coders-clan",
+  "description": "Claude Code plugins built and reviewed by the Coders Clan developer community",
+  "owner": {
+    "name": "Coders Clan",
+    "url": "https://github.com/coders-clan"
+  },
+  "plugins": [
+    {
+      "name": "plugin-starter",
+      "source": "./plugins/plugin-starter",
+      "description": "Scaffolds a new plugin for the Coders Clan marketplace, ready to submit as a pull request",
+      "category": "tooling",
+      "tags": ["plugins", "scaffolding", "community"]
+    }
+  ]
+}
