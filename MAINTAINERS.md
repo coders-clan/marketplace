@@ -66,3 +66,10 @@ The page in `site/` is built from `.claude-plugin/marketplace.json` and each plu
 2. Validate and Claude Review run.
 3. Claude leaves inline comments. When it approves, it requests a review from the Coders Clan Founders team and mentions it.
 4. A founder reviews and merges.
+
+## Adding a community pick
+
+1. Read the plugin's code at the commit you plan to list: hooks, scripts, MCP servers, `bin/`, and anything that calls the network.
+2. Add an entry with a `github` or `git-subdir` source and the full 40-character `sha` of that commit. Add `author`, `license`, `repository` and a description.
+3. Install it from the branch with `/plugin marketplace add ./` and `/plugin install <name>@coders-clan` to confirm it loads.
+4. Validate lists every new or moved pick with a link to the pinned code, so the reviewing founder can read the same commit.

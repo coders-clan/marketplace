@@ -1,11 +1,13 @@
-import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, cpSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, cpSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
 
 const root = resolve(process.argv[3] ?? ".");
 const out = resolve(process.argv[2] ?? "_site");
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
-const listDir = (path) => (existsSync(path) ? readdirSync(path) : []);
+const listDir = (path) => (path && existsSync(path) ? readdirSync(path) : []);
 
 function frontmatter(path) {
   const text = readFileSync(path, "utf8");
@@ -39,29 +41,55 @@ function skills(dir) {
 
 const marketplace = readJson(join(root, ".claude-plugin", "marketplace.json"));
 
+const checkouts = mkdtempSync(join(tmpdir(), "coders-clan-picks-"));
+
+const gitUrl = (source) => (source.source === "github" ? `https://github.com/${source.repo}.git` : source.url);
+
+const sourceLink = (source) => `${gitUrl(source).replace(/\.git$/, "")}/tree/${source.sha}${source.path ? "/" + source.path : ""}`;
+
+function fetchPinned(name, source) {
+  const dir = join(checkouts, name);
+  const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: ["ignore", "ignore", "pipe"], timeout: 120000 });
+  try {
+    mkdirSync(dir);
+    git("init", "-q");
+    git("fetch", "-q", "--depth", "1", "--filter=blob:limit=1m", gitUrl(source), source.sha);
+    git("-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD");
+    return source.path ? join(dir, source.path) : dir;
+  } catch (error) {
+    console.warn(`Could not fetch ${name} at ${source.sha}: ${error.message}`);
+    return null;
+  }
+}
+
 const plugins = marketplace.plugins.map((entry) => {
-  const dir = join(root, entry.source);
-  const manifestPath = join(dir, ".claude-plugin", "plugin.json");
-  const manifest = existsSync(manifestPath) ? readJson(manifestPath) : {};
+  const external = typeof entry.source === "object";
+  const dir = external ? fetchPinned(entry.name, entry.source) : join(root, entry.source);
+  const manifestPath = dir ? join(dir, ".claude-plugin", "plugin.json") : "";
+  const manifest = manifestPath && existsSync(manifestPath) ? readJson(manifestPath) : {};
   const author = entry.author ?? manifest.author ?? {};
+  const at = (...parts) => (dir ? join(dir, ...parts) : "");
   return {
     name: entry.name,
-    displayName: manifest.displayName || entry.name,
+    displayName: entry.displayName || manifest.displayName || entry.name,
     description: entry.description || manifest.description || "",
-    version: entry.version || manifest.version || "",
+    version: manifest.version || entry.version || "",
     author: typeof author === "string" ? author : author.name || "",
     authorUrl: typeof author === "string" ? "" : author.url || "",
-    license: manifest.license || "",
+    license: entry.license || manifest.license || "",
     category: entry.category || "",
     tags: entry.tags || manifest.keywords || [],
-    path: entry.source.replace(/^\.\//, ""),
-    skills: skills(join(dir, "skills")),
-    agents: markdownItems(join(dir, "agents")),
-    commands: markdownItems(join(dir, "commands")),
-    hooks: existsSync(join(dir, "hooks", "hooks.json")),
-    mcp: existsSync(join(dir, ".mcp.json")),
+    external,
+    url: external ? sourceLink(entry.source) : `https://github.com/coders-clan/marketplace/tree/main/${entry.source.replace(/^\.\//, "")}`,
+    skills: skills(at("skills")),
+    agents: markdownItems(at("agents")),
+    commands: markdownItems(at("commands")),
+    hooks: Boolean(dir) && (existsSync(at("hooks", "hooks.json")) || Boolean(manifest.hooks)),
+    mcp: Boolean(dir) && (existsSync(at(".mcp.json")) || Boolean(manifest.mcpServers)),
   };
 });
+
+rmSync(checkouts, { recursive: true, force: true });
 
 const catalog = {
   name: marketplace.name,

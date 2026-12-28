@@ -45,13 +45,68 @@ entryNames
   .filter((name, index) => entryNames.indexOf(name) !== index)
   .forEach((name) => errors.push(`Duplicate marketplace entry: ${name}`));
 
+const EXTERNAL_TYPES = new Set(["github", "git-subdir"]);
+const SHA_PATTERN = /^[0-9a-f]{40}$/;
+const isExternal = (entry) => typeof entry.source === "object" && entry.source !== null;
+
+const checkExternal = (entry) => {
+  const { source } = entry;
+  if (!EXTERNAL_TYPES.has(source.source)) {
+    errors.push(`Community pick "${entry.name}" must use a "github" or "git-subdir" source`);
+  }
+  if (source.source === "github" && !/^[\w.-]+\/[\w.-]+$/.test(source.repo ?? "")) {
+    errors.push(`Community pick "${entry.name}" needs repo in owner/name form`);
+  }
+  if (source.source === "git-subdir" && (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\.git$/.test(source.url ?? "") || !source.path)) {
+    errors.push(`Community pick "${entry.name}" needs a https://github.com/<owner>/<repo>.git url and a path`);
+  }
+  if (!SHA_PATTERN.test(source.sha ?? "")) {
+    errors.push(`Community pick "${entry.name}" must pin the reviewed commit with a full 40-character sha`);
+  }
+  if (!entry.description) errors.push(`Community pick "${entry.name}" needs a description`);
+  if (!entry.author?.name) errors.push(`Community pick "${entry.name}" needs author.name, crediting the original author`);
+  if (!entry.license) errors.push(`Community pick "${entry.name}" needs the license of the original project`);
+  if (!entry.repository) errors.push(`Community pick "${entry.name}" needs repository, a link to the original project`);
+  if (existsSync(join(root, "plugins", entry.name))) {
+    errors.push(`Community pick "${entry.name}" points to another repository, so remove plugins/${entry.name}`);
+  }
+};
+
 entries.forEach((entry) => {
-  if (typeof entry.source !== "string" || entry.source !== `./plugins/${entry.name}`) {
+  if (isExternal(entry)) {
+    checkExternal(entry);
+  } else if (typeof entry.source !== "string" || entry.source !== `./plugins/${entry.name}`) {
     errors.push(`Marketplace entry "${entry.name}" must use the source "./plugins/${entry.name}"`);
   } else if (!existsSync(join(root, entry.source))) {
     errors.push(`Marketplace entry "${entry.name}" points to a missing folder: ${entry.source}`);
   }
 });
+
+const baseEntries = (() => {
+  if (!process.argv[3] || !existsSync(process.argv[3])) return null;
+  try {
+    return JSON.parse(readFileSync(process.argv[3], "utf8")).plugins ?? [];
+  } catch {
+    return [];
+  }
+})();
+
+const sourceLink = ({ source }) => {
+  const base = source.source === "github" ? `https://github.com/${source.repo}` : source.url.replace(/\.git$/, "");
+  return `${base}/tree/${source.sha}${source.path ? "/" + source.path : ""}`;
+};
+
+if (baseEntries) {
+  entries
+    .filter(isExternal)
+    .filter((entry) => {
+      const before = baseEntries.find((old) => old.name === entry.name);
+      return !before || JSON.stringify(before.source) !== JSON.stringify(entry.source);
+    })
+    .forEach((entry) => {
+      riskNotes.push(`Community pick "${entry.name}" is new or points to a new commit. Its code is not in this pull request, so review it at ${sourceLink(entry)}, including hooks, MCP servers, scripts and network calls`);
+    });
+}
 
 const sorted = [...entryNames].sort((a, b) => a.localeCompare(b));
 if (sorted.join() !== entryNames.join()) {

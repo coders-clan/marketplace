@@ -54,6 +54,17 @@
 | - | - |
 | [plugin-starter](plugins/plugin-starter) | יוצר שלד לפלאגין חדש למרקטפלייס |
 
+### בחירות הקהילה
+
+פלאגינים פופולריים של מפתחים אחרים, שהמייסדים בדקו והוסיפו לכאן. כל אחד מותקן מהריפו המקורי שלו, נעול לגרסה המדויקת שבדקנו, והקרדיט והרישיון נשארים של היוצרים.
+
+| פלאגין | יוצר | מה הוא עושה |
+| - | - | - |
+| [Context7](https://github.com/upstash/context7/tree/main/plugins/claude/context7) | Upstash | תיעוד עדכני של ספריות, לפי הגרסה שלכם, בתוך Claude דרך שרת MCP של Upstash |
+| [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | תהליכי עבודה ל-brainstorming, תכנון, TDD, דיבאג ופיתוח עם subagents |
+
+רוצים להציע פלאגין? פתחו Issue עם לינק לפלאגין והסבר למה הוא שימושי.
+
 ## להעלות פלאגין משלכם
 
 Skills, agents, commands, hooks ושרתי MCP, הכל מתקבל. קראו את [CONTRIBUTING.he.md](CONTRIBUTING.he.md) ופתחו Pull Request. בקצרה:
@@ -93,7 +104,7 @@ Skills, agents, commands, hooks ושרתי MCP, הכל מתקבל. קראו את
 
 <div dir="rtl">
 
-## קהילה
+## מדיניות
 
 - [קוד התנהגות](CODE_OF_CONDUCT.md)
 - [מדיניות אבטחה](SECURITY.md)

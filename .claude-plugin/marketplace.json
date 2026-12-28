@@ -7,11 +7,66 @@
   },
   "plugins": [
     {
+      "name": "context7",
+      "displayName": "Context7",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/upstash/context7.git",
+        "path": "plugins/claude/context7",
+        "sha": "3925157a3b3e931f5e8fc8538d2c6ba73568f2b8"
+      },
+      "description": "Up-to-date, version-specific library docs and code examples pulled into Claude's context through Upstash's hosted Context7 MCP server",
+      "author": {
+        "name": "Upstash",
+        "url": "https://upstash.com"
+      },
+      "homepage": "https://context7.com",
+      "repository": "https://github.com/upstash/context7",
+      "license": "MIT",
+      "category": "docs",
+      "tags": [
+        "documentation",
+        "mcp",
+        "library-docs",
+        "community-pick"
+      ]
+    },
+    {
       "name": "plugin-starter",
       "source": "./plugins/plugin-starter",
       "description": "Scaffolds a new plugin for the Coders Clan marketplace, ready to submit as a pull request",
       "category": "tooling",
-      "tags": ["plugins", "scaffolding", "community"]
+      "tags": [
+        "plugins",
+        "scaffolding",
+        "community"
+      ]
+    },
+    {
+      "name": "superpowers",
+      "displayName": "Superpowers",
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers",
+        "ref": "v7.1.0",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      },
+      "description": "Structured development workflows for Claude Code: brainstorming, written plans, TDD, systematic debugging and subagent-driven development",
+      "author": {
+        "name": "Jesse Vincent",
+        "url": "https://github.com/obra"
+      },
+      "homepage": "https://github.com/obra/superpowers",
+      "repository": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "productivity",
+      "tags": [
+        "workflows",
+        "tdd",
+        "debugging",
+        "planning",
+        "community-pick"
+      ]
     }
   ]
 }
