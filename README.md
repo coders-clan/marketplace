@@ -42,7 +42,6 @@ Popular plugins by other authors that the founders reviewed and listed here. Eac
 
 | Plugin | Author | What it does |
 | - | - | - |
-| [Context7](https://github.com/upstash/context7/tree/main/plugins/claude/context7) | Upstash | Current, version-specific library docs inside Claude, through Upstash's hosted MCP server |
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | Workflows for brainstorming, planning, TDD, debugging and subagent-driven development |
 
 Suggest a pick by opening an issue with a link to the plugin and why it helps.

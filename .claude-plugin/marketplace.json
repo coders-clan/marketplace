@@ -7,31 +7,6 @@
   },
   "plugins": [
     {
-      "name": "context7",
-      "displayName": "Context7",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/upstash/context7.git",
-        "path": "plugins/claude/context7",
-        "sha": "3925157a3b3e931f5e8fc8538d2c6ba73568f2b8"
-      },
-      "description": "Up-to-date, version-specific library docs and code examples pulled into Claude's context through Upstash's hosted Context7 MCP server",
-      "author": {
-        "name": "Upstash",
-        "url": "https://upstash.com"
-      },
-      "homepage": "https://context7.com",
-      "repository": "https://github.com/upstash/context7",
-      "license": "MIT",
-      "category": "docs",
-      "tags": [
-        "documentation",
-        "mcp",
-        "library-docs",
-        "community-pick"
-      ]
-    },
-    {
       "name": "plugin-starter",
       "source": "./plugins/plugin-starter",
       "description": "Scaffolds a new plugin for the Coders Clan marketplace, ready to submit as a pull request",
