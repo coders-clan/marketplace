@@ -7,6 +7,18 @@
   },
   "plugins": [
     {
+      "name": "phase-plan",
+      "source": "./plugins/phase-plan",
+      "description": "Phased planning and execution: a clarifying questions loop, a plan of numbered phases with checklists, phases run one at a time or in parallel, plan changes, and a live task queue",
+      "category": "productivity",
+      "tags": [
+        "planning",
+        "phases",
+        "workflow",
+        "task-queue"
+      ]
+    },
+    {
       "name": "plugin-starter",
       "source": "./plugins/plugin-starter",
       "description": "Scaffolds a new plugin for the Coders Clan marketplace, ready to submit as a pull request",

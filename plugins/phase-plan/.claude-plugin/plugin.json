@@ -1,0 +1,12 @@
+{
+  "name": "phase-plan",
+  "displayName": "Phase Plan",
+  "version": "1.0.0",
+  "description": "Phased implementation planning and execution: clarify the task with a short questions loop, write a plan of numbered phases with checklists and completion reports, run phases one at a time or in parallel, change a plan later, and drive the remaining phases as a live task queue.",
+  "author": {
+    "name": "Shay Bushary",
+    "url": "https://github.com/Shaybush"
+  },
+  "license": "MIT",
+  "keywords": ["planning", "phases", "execution", "workflow", "task-queue"]
+}
