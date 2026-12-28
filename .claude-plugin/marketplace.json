@@ -11,7 +11,37 @@
       "source": "./plugins/plugin-starter",
       "description": "Scaffolds a new plugin for the Coders Clan marketplace, ready to submit as a pull request",
       "category": "tooling",
-      "tags": ["plugins", "scaffolding", "community"]
+      "tags": [
+        "plugins",
+        "scaffolding",
+        "community"
+      ]
+    },
+    {
+      "name": "superpowers",
+      "displayName": "Superpowers",
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers",
+        "ref": "v7.1.0",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      },
+      "description": "Structured development workflows for Claude Code: brainstorming, written plans, TDD, systematic debugging and subagent-driven development",
+      "author": {
+        "name": "Jesse Vincent",
+        "url": "https://github.com/obra"
+      },
+      "homepage": "https://github.com/obra/superpowers",
+      "repository": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "productivity",
+      "tags": [
+        "workflows",
+        "tdd",
+        "debugging",
+        "planning",
+        "community-pick"
+      ]
     }
   ]
 }

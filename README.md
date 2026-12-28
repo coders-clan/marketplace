@@ -36,6 +36,16 @@ Get updates:
 | - | - |
 | [plugin-starter](plugins/plugin-starter) | Scaffolds a new plugin for this marketplace |
 
+### Community picks
+
+Popular plugins by other authors that the founders reviewed and listed here. Each one installs from its original repository, pinned to the exact commit we reviewed, and its author keeps the credit and the license.
+
+| Plugin | Author | What it does |
+| - | - | - |
+| [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | Workflows for brainstorming, planning, TDD, debugging and subagent-driven development |
+
+Suggest a pick by opening an issue with a link to the plugin and why it helps.
+
 ## Submit your plugin
 
 Skills, agents, commands, hooks and MCP servers are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request. The quick version:
@@ -67,7 +77,7 @@ Coders Clan on all platforms: https://linktr.ee/coders_clan
 
 Each plugin carries its own license in its `plugin.json`. Everything else in this repository is [MIT](LICENSE).
 
-## Community
+## Policies
 
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)

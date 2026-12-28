@@ -42,11 +42,13 @@ jobs:
         working-directory: pr
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: git diff --name-only "$BASE_SHA"...HEAD > "$RUNNER_TEMP/changed-files.txt"
+        run: |
+          git diff --name-only "$BASE_SHA"...HEAD > "$RUNNER_TEMP/changed-files.txt"
+          git show "$BASE_SHA:.claude-plugin/marketplace.json" > "$RUNNER_TEMP/base-marketplace.json" 2>/dev/null || echo '{"plugins":[]}' > "$RUNNER_TEMP/base-marketplace.json"
 
       - name: Structure checks
         working-directory: pr
-        run: node "$GITHUB_WORKSPACE/base/scripts/check-pr.mjs" "$RUNNER_TEMP/changed-files.txt"
+        run: node "$GITHUB_WORKSPACE/base/scripts/check-pr.mjs" "$RUNNER_TEMP/changed-files.txt" "$RUNNER_TEMP/base-marketplace.json"
 
       - name: Claude plugin validate
         working-directory: pr

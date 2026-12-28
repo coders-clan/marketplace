@@ -80,6 +80,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-size:15px}
 .chip[aria-pressed=true]{background:var(--purple);border-color:var(--purple)}
+.pick{display:inline-block;font-size:13px;color:var(--mint);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:4px 0}
+.more{margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s}
 .card:hover{border-color:#5b3fb0}
@@ -251,7 +253,6 @@ footer img{height:26px;width:auto;display:block}
 {
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const repo = "https://github.com/coders-clan/marketplace/tree/main/";
 const catNames = {tooling:"כלים",productivity:"פרודוקטיביות",testing:"בדיקות",security:"אבטחה",devops:"DevOps",frontend:"פרונטאנד",backend:"בקאנד",data:"דאטה",ai:"AI",docs:"תיעוד",git:"Git",learning:"למידה"};
 const catName = (c) => catNames[c] || c;
 let plugins = [];
@@ -267,11 +268,21 @@ const parts = (p) => [
 
 const short = (t) => t.length > 160 ? t.slice(0, 160) + "..." : t;
 
+const MAX_SKILLS = 5;
+
+const skillList = (p) => {
+  if (!p.skills.length) return "";
+  const rest = p.skills.length - MAX_SKILLS;
+  const items = p.skills.slice(0, MAX_SKILLS).map((s) => `<li><code>/${esc(p.name)}:${esc(s.name)}</code><span dir="auto">${esc(short(s.description))}</span></li>`).join("");
+  return `<ul class="skills">${items}</ul>${rest > 0 ? `<p class="meta more"><a href="${esc(p.url)}">ועוד ${rest} סקילים</a></p>` : ""}`;
+};
+
 const card = (p) => `<article class="card">
-  <div class="top"><h3><a href="${esc(repo + p.path)}">${esc(p.displayName)}</a></h3><span class="meta">${p.version ? "v" + esc(p.version) : ""}</span></div>
+  <div class="top"><h3><a href="${esc(p.url)}">${esc(p.displayName)}</a></h3><span class="meta">${p.version ? "v" + esc(p.version) : ""}</span></div>
+  ${p.external ? `<p class="pick">בחירת הקהילה · מפרויקט חיצוני, נעול לגרסה שבדקנו</p>` : ""}
   <p class="meta">${p.author ? "מאת " + esc(p.author) : ""}${p.category ? " · " + esc(catName(p.category)) : ""}${p.license ? " · " + esc(p.license) : ""}</p>
   <p class="desc" dir="auto">${esc(p.description)}</p>
-  ${p.skills.length ? `<ul class="skills">${p.skills.map((s) => `<li><code>/${esc(p.name)}:${esc(s.name)}</code><span dir="auto">${esc(short(s.description))}</span></li>`).join("")}</ul>` : ""}
+  ${skillList(p)}
   <div class="parts">${parts(p)}</div>
   <div class="term"><div class="cmd"><code>/plugin install ${esc(p.name)}@coders-clan</code><button class="copy" type="button" data-copy="/plugin install ${esc(p.name)}@coders-clan">העתקה</button></div></div>
 </article>`;
